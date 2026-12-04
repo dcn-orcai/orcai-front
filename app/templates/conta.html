@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Conta — Orçaí{% endblock %}
+{% block largura %}estreita{% endblock %}
+{% block corpo %}
+<h1>Conta</h1>
+<p>{{ eu.email }}</p>
+<h2 class="tarja">Meus dados</h2>
+<p>Baixe uma cópia dos seus arquivos e do registro de alterações.</p>
+<p><a class="botao claro" href="/conta/dados">Baixar meus dados</a></p>
+<h2 class="tarja">Excluir conta</h2>
+<p>Apaga a conta, os arquivos, as versões, as imagens e as conexões. Não há como desfazer. As cópias de segurança são apagadas em até 30 dias.</p>
+<form method="post" action="/conta/excluir" class="pilha">
+  {% if eu.has_password %}<label>Digite a sua senha <input type="password" name="confirmacao" autocomplete="current-password" required></label>
+  {% else %}<label>Digite o e-mail da conta <input name="confirmacao" autocomplete="off" required></label>{% endif %}
+  <button class="botao perigo">Excluir conta</button>
+</form>
+{% endblock %}

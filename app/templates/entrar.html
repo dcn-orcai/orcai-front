@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar — Orçaí{% endblock %}
+{% block largura %}estreita{% endblock %}
+{% block corpo %}
+<h1>Entrar</h1>
+<form method="post" action="/entrar" class="pilha">
+  <input type="hidden" name="voltar" value="{{ voltar }}">
+  <label>E-mail <input type="email" name="email" value="{{ email or (auto.email if auto else '') }}" autocomplete="email" required></label>
+  <label>Senha <input type="password" name="senha" value="{{ auto.password if auto else '' }}" autocomplete="current-password" required></label>
+  <button class="botao">Entrar</button>
+</form>
+{% if google %}<p><a class="botao claro cheio" href="/google?voltar={{ voltar|urlencode }}">Entrar com Google</a></p>{% endif %}
+<p><a href="/recuperar-senha">Esqueci a senha</a></p>
+<p>Não tem conta? <a href="/cadastro?voltar={{ voltar|urlencode }}">Crie uma</a>.</p>
+{% endblock %}

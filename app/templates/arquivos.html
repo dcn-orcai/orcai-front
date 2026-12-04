@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Arquivos — Orçaí{% endblock %}
+{% block corpo %}
+{% if not conexoes %}
+<section class="aviso atencao"><b>Falta conectar o seu cliente de IA.</b> É por ele que você edita os orçamentos. <a href="/conexoes">Ver como conectar</a></section>
+{% endif %}
+<div class="cabeca"><h1>Arquivos</h1>
+  <form method="get" class="busca"><input type="search" name="q" value="{{ q }}" placeholder="Buscar pelo nome" aria-label="Buscar pelo nome"><button class="botao claro">Buscar</button></form>
+</div>
+<form method="post" action="/arquivos" class="novo">
+  <label>Novo arquivo <input name="nome" maxlength="120" placeholder="Nome do arquivo" required></label>
+  <label>Template <select name="template">{% for k in templates %}<option value="{{ k }}">{{ k|capitalize }}</option>{% endfor %}</select></label>
+  <button class="botao">Criar arquivo</button>
+</form>
+{% if arquivos %}
+<ul class="lista">
+{% for a in arquivos %}
+  <li><a href="/arquivos/{{ a.id }}"><b>{{ a.name }}</b><span>{{ a.pages }} {{ "página" if a.pages == 1 else "páginas" }}</span><time>{{ a.updated_at|quando }}</time></a></li>
+{% endfor %}
+</ul>
+{% elif q %}<p>Nenhum arquivo com “{{ q }}” no nome. <a href="/arquivos">Ver todos</a></p>
+{% else %}<p>Você ainda não tem arquivos. Crie o primeiro acima, ou peça ao seu cliente de IA.</p>{% endif %}
+<p><a href="/lixeira">Lixeira</a></p>
+{% endblock %}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}Orçaí{% endblock %}</title>
+<link rel="icon" href="/static/icone.svg">
+<link rel="stylesheet" href="/static/estilo.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header class="topo"><div class="faixa">
+  <a class="marca" href="/">Orça<b>í</b></a>
+  <nav>
+  {% if logado %}
+    <a href="/arquivos">Arquivos</a><a href="/conexoes">Conexões</a><a href="/conta">Conta</a>
+    <form method="post" action="/sair"><button class="link">Sair</button></form>
+  {% else %}
+    <a href="/entrar">Entrar</a><a href="/cadastro">Criar conta</a>
+  {% endif %}
+  </nav>
+</div></header>
+<main class="faixa {% block largura %}{% endblock %}">
+  {% if ok %}<p class="aviso" role="status">{{ ok }}</p>{% endif %}
+  {% if erro %}<p class="aviso erro" role="alert">{{ erro }}</p>{% endif %}
+  {% block corpo %}{% endblock %}
+</main>
+<footer class="faixa rodape"><a href="/privacidade">Privacidade</a></footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Privacidade — Orçaí{% endblock %}
+{% block largura %}estreita{% endblock %}
+{% block corpo %}
+<h1>Privacidade</h1>
+<h2>O que guardamos</h2>
+<ul><li>E-mail e senha (a senha só como hash Argon2id).</li><li>Arquivos, imagens e versões que você cria.</li><li>Clientes MCP conectados.</li><li>Registro de cada alteração: conta, cliente, data e arquivo.</li></ul>
+<h2>Para quê</h2><p>Para o serviço funcionar e para a segurança da sua conta. Não vendemos dados e não usamos cookies de rastreamento. O único cookie mantém o seu login.</p>
+<h2>Clientes de IA</h2><p>O cliente que você conecta recebe o conteúdo dos seus arquivos. O uso desse conteúdo segue a política do fornecedor do cliente. Você revoga o acesso em Conexões.</p>
+<h2>Os seus direitos</h2><p>Em Conta, você baixa ou exclui os seus dados. As cópias de segurança duram 30 dias.</p>
+{% if contato %}<p>Contato: <a href="mailto:{{ contato }}">{{ contato }}</a></p>{% endif %}
+{% endblock %}

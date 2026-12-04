@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Autorizar acesso — Orçaí{% endblock %}
+{% block largura %}estreita{% endblock %}
+{% block corpo %}
+<h1>Autorizar “{{ cliente }}”?</h1>
+<p>Este programa quer acessar a conta <b>{{ eu.email }}</b>.</p>
+<h2>Ele poderá</h2>
+<ul><li>ver todos os seus arquivos e imagens;</li><li>criar e alterar arquivos;</li><li>salvar e restaurar versões;</li><li>criar links do PDF.</li></ul>
+<p>Ele não pode excluir arquivos nem ver a sua senha.</p>
+<dl class="dados">
+  <dt>Volta para</dt><dd>{{ destino }}{% if local %} (neste computador){% endif %}</dd>
+  {% if identidade %}<dt>Identidade</dt><dd>{{ identidade }}</dd>{% endif %}
+</dl>
+<p class="aviso atencao">{% if not identidade %}O nome acima foi informado pelo próprio programa e não foi verificado. {% endif %}Permita só se você iniciou esta conexão agora.</p>
+<form method="post" action="/autorizar" class="acoes">
+  <input type="hidden" name="pedido" value="{{ pedido }}">
+  <button class="botao" name="decisao" value="permitir">Permitir</button>
+  <button class="botao claro" name="decisao" value="negar">Negar</button>
+</form>
+{% endblock %}

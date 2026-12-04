@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block titulo %}Não deu certo — Orçaí{% endblock %}
+{% block largura %}estreita{% endblock %}
+{% block corpo %}
+<h1>Não deu certo</h1>
+<p class="aviso erro pre" role="alert">{{ mensagem }}</p>
+<p><a class="botao claro" href="{{ voltar }}">Voltar</a></p>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Conexões — Orçaí{% endblock %}
+{% block corpo %}
+<h1>Conexões</h1>
+<div class="colunas">
+<section>
+  <h2 class="tarja">Clientes conectados</h2>
+  {% for c in conexoes %}
+  <div class="linha">
+    <div><b>{{ c.name }}</b><br><small>Conectado em {{ c.created_at|quando }}. Último uso: {{ c.last_used_at|quando }}.</small></div>
+    <form method="post" action="/conexoes/revogar"><input type="hidden" name="id" value="{{ c.id }}"><button class="botao claro perigo">Revogar</button></form>
+  </div>
+  {% else %}<p>Nenhum cliente conectado. Siga os passos para conectar o primeiro.</p>{% endfor %}
+</section>
+<section>
+  <h2 class="tarja">Conectar um cliente</h2>
+  {% include "_conectar.html" %}
+  <p>Depois de conectar, peça algo como: <i>“No Orçaí, crie um orçamento para o cliente X com estes itens e preços: …”</i></p>
+</section>
+</div>
+{% endblock %}

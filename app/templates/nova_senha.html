@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Nova senha — Orçaí{% endblock %}
+{% block largura %}estreita{% endblock %}
+{% block corpo %}
+<h1>Nova senha</h1>
+<form method="post" action="/nova-senha" class="pilha">
+  <input type="hidden" name="token" id="token" value="{{ token or '' }}">
+  <label>Senha <input type="password" name="senha" minlength="10" maxlength="200" autocomplete="new-password" required>
+    <small>10 caracteres ou mais. As sessões e os clientes conectados serão encerrados.</small></label>
+  <button class="botao">Salvar senha</button>
+</form>
+{% endblock %}

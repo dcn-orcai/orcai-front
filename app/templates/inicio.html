@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Orçaí: orçamentos editados pelo seu cliente de IA{% endblock %}
+{% block corpo %}
+<section class="abertura">
+  <div>
+    <h1>Você pede.<br>O orçamento fica pronto.</h1>
+    <p class="grande">Conecte o cliente de IA que você já usa. Ele preenche os itens e muda o design. Aqui você confere a prévia e baixa o PDF.</p>
+    <p class="acoes"><a class="botao" href="/cadastro">Criar conta</a><a class="botao claro" href="/entrar">Entrar</a></p>
+  </div>
+  <div class="folha" aria-hidden="true">
+    <p class="f-mini">PROPOSTA</p><p class="f-titulo">COMERCIAL</p><p class="f-num">Nº 001/2026</p>
+    <hr>
+    <div class="f-faixa">1. INVESTIMENTO</div>
+    <div class="f-linha"><span>Item 1</span><span>R$ 3.200,00</span></div>
+    <div class="f-linha"><span>Item 2</span><span>R$ 1.215,00</span></div>
+    <div class="f-linha"><span>Item 3</span><span>R$ 850,00</span></div>
+    <div class="f-faixa">2. VALOR TOTAL</div>
+    <div class="f-total">R$ 5.265,00</div>
+  </div>
+</section>
+{% endblock %}

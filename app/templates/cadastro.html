@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Criar conta — Orçaí{% endblock %}
+{% block largura %}estreita{% endblock %}
+{% block corpo %}
+<h1>Criar conta</h1>
+<form method="post" action="/cadastro" class="pilha">
+  <input type="hidden" name="voltar" value="{{ voltar }}">
+  <label>E-mail <input type="email" name="email" value="{{ email or '' }}" autocomplete="email" required></label>
+  <label>Senha <input type="password" name="senha" minlength="10" maxlength="200" autocomplete="new-password" required>
+    <small>10 caracteres ou mais.</small></label>
+  <button class="botao">Criar conta</button>
+</form>
+{% if google %}<p><a class="botao claro cheio" href="/google?voltar={{ voltar|urlencode }}">Continuar com Google</a></p>{% endif %}
+<p>Já tem conta? <a href="/entrar?voltar={{ voltar|urlencode }}">Entre</a>.</p>
+<p><small>Ao criar a conta, você concorda com a <a href="/privacidade">política de privacidade</a>.</small></p>
+{% endblock %}

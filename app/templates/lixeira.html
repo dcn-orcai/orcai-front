@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Lixeira — Orçaí{% endblock %}
+{% block corpo %}
+<h1>Lixeira</h1>
+<p>Os arquivos são apagados 30 dias depois da exclusão.</p>
+{% for a in arquivos %}
+<div class="linha">
+  <div><b>{{ a.name }}</b><br><small>Excluído em {{ a.deleted_at|quando }}</small></div>
+  <div class="acoes">
+    <form method="post" action="/arquivos/{{ a.id }}/recuperar"><button class="botao claro">Recuperar</button></form>
+    <details class="menu"><summary class="botao claro perigo">Apagar</summary><div><p>Apagar para sempre? Não há como desfazer.</p>
+      <form method="post" action="/arquivos/{{ a.id }}/apagar"><button class="botao perigo">Apagar para sempre</button></form></div></details>
+  </div>
+</div>
+{% else %}<p>A lixeira está vazia.</p>{% endfor %}
+<p><a href="/arquivos">Voltar aos arquivos</a></p>
+{% endblock %}

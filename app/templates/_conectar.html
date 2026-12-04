@@ -1,0 +1,11 @@
+<label>Endereço do servidor MCP
+  <span class="copiar"><input readonly value="{{ mcp }}" id="mcp"><button type="button" class="botao claro" data-copiar="mcp">Copiar</button></span>
+</label>
+<details><summary>Claude (web e desktop)</summary><ol>
+  <li>Abra Configurações e depois Conectores.</li><li>Escolha adicionar um conector personalizado e cole o endereço.</li>
+  <li>Clique em conectar e permita o acesso nesta página.</li></ol>
+  <p><small>Precisa de um endereço público com HTTPS. Não funciona com localhost.</small></p></details>
+<details><summary>Claude Code</summary><pre>claude mcp add --transport http orcai {{ mcp }}</pre><p>Depois, rode <code>/mcp</code> no Claude Code e autorize.</p></details>
+<details><summary>VS Code</summary><p>Crie o arquivo <code>.vscode/mcp.json</code>:</p><pre>{"servers": {"orcai": {"type": "http", "url": "{{ mcp }}"}}}</pre></details>
+<details><summary>Cursor</summary><p>Edite o arquivo <code>~/.cursor/mcp.json</code>:</p><pre>{"mcpServers": {"orcai": {"url": "{{ mcp }}"}}}</pre></details>
+<details><summary>Outro cliente</summary><p>Use um cliente com MCP remoto (Streamable HTTP) e OAuth. Só é preciso o endereço acima.</p></details>

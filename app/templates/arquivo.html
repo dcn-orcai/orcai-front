@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}{{ f.name }} — Orçaí{% endblock %}
+{% block corpo %}
+<div class="cabeca">
+  <h1>{{ f.name }}</h1>
+  <div class="acoes"><a class="botao" href="/arquivos/{{ f.id }}/pdf">Baixar PDF</a><a class="botao claro" href="/arquivos/{{ f.id }}/typst">Baixar Typst</a></div>
+</div>
+<p class="estado" id="estado" role="status"></p>
+<div class="previa" id="previa" data-id="{{ f.id }}" data-rev="{{ f.revision }}">
+{% for n in range(1, f.pages + 1) %}<img src="/arquivos/{{ f.id }}/paginas/{{ n }}.png?r={{ f.revision }}" alt="Página {{ n }}" width="992" height="1403" {% if n > 2 %}loading="lazy"{% endif %}>{% endfor %}
+</div>
+{% endblock %}

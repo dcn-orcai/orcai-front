@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Recuperar senha — Orçaí{% endblock %}
+{% block largura %}estreita{% endblock %}
+{% block corpo %}
+<h1>Recuperar senha</h1>
+<p>Digite o e-mail da conta. Você recebe um link para criar outra senha.</p>
+<form method="post" class="pilha">
+  <label>E-mail <input type="email" name="email" autocomplete="email" required></label>
+  <button class="botao">Enviar link</button>
+</form>
+{% endblock %}
